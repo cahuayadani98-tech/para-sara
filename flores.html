@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Sara Angela</title>
+    <style>
+        :root {
+            --bg-color: #0d0115;
+            --sunflower-yellow: #ffcc00;
+            --sunflower-orange: #ff8c00;
+            --stem-green: #2d5a27;
+            --pink: #ff4081;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle, #1a0225 0%, #05010a 100%);
+            color: white;
+            font-family: 'Georgia', serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Nombre con Brillo */
+        .nombre {
+            color: #ffd700;
+            font-size: 2.2rem;
+            font-weight: bold;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+        }
+
+        .titulo-principal {
+            color: #ffffff;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .mensaje-pequeno {
+            font-size: 0.85rem;
+            color: #ccc;
+            max-width: 80%;
+            line-height: 1.5;
+            margin: 10px 0;
+            font-style: italic;
+        }
+
+        /* Botón Interactivo */
+        #btnBeso {
+            background: var(--pink);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 15px var(--pink);
+            transition: transform 0.3s;
+            margin-top: 15px;
+            z-index: 100;
+        }
+
+        #btnBeso:active { transform: scale(0.9); }
+
+        /* Ramo de Girasoles */
+        .ramo-container {
+            position: relative;
+            width: 200px;
+            height: 280px;
+            margin-top: 20px;
+        }
+
+        .girasol {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform-origin: bottom center;
+        }
+
+        .tallo {
+            width: 5px;
+            height: 150px;
+            background: linear-gradient(to top, #1b3a1a, var(--stem-green));
+            border-radius: 3px;
+        }
+
+        .flor-cabeza {
+            position: absolute;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+        }
+
+        .centro {
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            background: radial-gradient(#4b2c20, #26140d);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+        }
+
+        .petalos-wrap {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            animation: rotar-suave 15s linear infinite;
+        }
+
+        .petalo {
+            position: absolute;
+            width: 12px;
+            height: 38px;
+            background: linear-gradient(to top, var(--sunflower-orange), var(--sunflower-yellow));
+            border-radius: 50% 50% 0 0;
+            left: 50%;
+            top: 5px;
+            transform-origin: bottom center;
+            clip-path: ellipse(50% 50% at 50% 50%);
+        }
+
+        @keyframes rotar-suave { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        /* Corazones */
+        .corazon {
+            position: absolute;
+            color: var(--pink);
+            pointer-events: none;
+            animation: subir 6s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes subir {
+            0% { transform: translateY(110vh) scale(0); opacity: 0; }
+            50% { opacity: 0.7; }
+            100% { transform: translateY(-20vh) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nombre">SARA ANGELA CHIAMO</div>
+    
+    <div class="titulo-principal" id="mainText">
+        TE EXTRAÑO MUCHO<br>
+        ME HACES MUCHA FALTA
+    </div>
+
+    <div class="mensaje-pequeno">
+        Lo siento por todo, lo siento por ser cómo soy, perdón por hacerte renegar y hacerte perder la cabeza, en realidad te extraño y muchooo
+    </div>
+
+    <button id="btnBeso">Aceptar beso 💋</button>
+
+    <div class="ramo-container" id="ramo"></div>
+
+    <script>
+        const ramo = document.getElementById('ramo');
+        const btn = document.getElementById('btnBeso');
+        const mainText = document.getElementById('mainText');
+
+        function crearGirasol(x, rotacionTallo, delay) {
+            const div = document.createElement('div');
+            div.className = 'girasol';
+            div.style.left = `calc(50% + ${x}px)`;
+            div.style.transform = `rotate(${rotacionTallo}deg)`;
+            
+            let petalosHTML = '';
+            for(let i=0; i<16; i++) {
+                petalosHTML += `<div class="petalo" style="transform: translateX(-50%) rotate(${i * 22.5}deg)"></div>`;
+            }
+
+            div.innerHTML = `
+                <div class="tallo"></div>
+                <div class="flor-cabeza">
+                    <div class="centro"></div>
+                    <div class="petalos-wrap" style="animation-delay: ${delay}s">
+                        ${petalosHTML}
+                    </div>
+                </div>
+            `;
+            ramo.appendChild(div);
+        }
+
+        // Ramo de 5 flores
+        crearGirasol(-35, -12, 0);
+        crearGirasol(35, 12, -2);
+        crearGirasol(0, 0, -5);
+        crearGirasol(-15, -4, -7);
+        crearGirasol(15, 4, -3);
+
+        function crearCorazon(isExplosion = false) {
+            const c = document.createElement('div');
+            c.className = 'corazon';
+            c.innerHTML = '❤';
+            c.style.left = Math.random() * 100 + 'vw';
+            c.style.fontSize = (isExplosion ? Math.random() * 40 + 20 : Math.random() * 20 + 10) + 'px';
+            c.style.animationDuration = (isExplosion ? 2 : 6) + 's';
+            if(isExplosion) c.style.color = '#ffeb3b'; 
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 6000);
+        }
+
+        // Lluvia constante suave
+        setInterval(() => crearCorazon(false), 500);
+
+        // Evento del botón
+        btn.addEventListener('click', () => {
+            mainText.innerHTML = "GRACIAS POR EL BESO... <br> TE AMO ❤️";
+            btn.style.display = 'none';
+            // Explosión masiva
+            for(let i=0; i<50; i++) {
+                setTimeout(() => crearCorazon(true), i * 50);
+            }
+        });
+    </script>
+</body>
+</html>
